@@ -11,7 +11,6 @@
 #import "TargetMissingViewController.h"
 #import "TranslateServiceWindowController.h"
 #import "XclocDocument.h"
-#import "NSString+Pangu.h"
 #import "GlossaryWindowController.h"
 #import "BRProgressButton.h"
 #import "ProgressWindowController.h"
