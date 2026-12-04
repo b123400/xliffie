@@ -4,5 +4,4 @@
 
 #import "TranslationUtility.h"
 #import "File.h"
-#import "GlossaryRow.h"
 #import "TranslationPair.h"

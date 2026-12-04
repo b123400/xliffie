@@ -9,7 +9,6 @@
 #import "GlossaryWindowController.h"
 #import "Glossary.h"
 #import "TranslationPair.h"
-#import "GlossaryRow.h"
 #import "Xliffie-Swift.h"
 
 @interface GlossaryWindowController () <NSOutlineViewDataSource, NSOutlineViewDelegate>
