@@ -394,3 +394,74 @@ class GlossarySearchResultTests: XCTestCase {
         XCTAssertEqual(r.description, "GlossarySearchResult, target = T, bundlePath = \((["a", "b"] as NSArray).description)")
     }
 }
+
+class GlossarySearchResultsTests: XCTestCase {
+
+    // `target` is non-optional in Objective-C but optional in Swift; this compiles against both.
+    private func target(_ r: GlossarySearchResult) -> String {
+        return (r.target as String?) ?? "(null)"
+    }
+
+    private func summary(_ results: [GlossarySearchResult]) -> [String] {
+        return results.map { "\(target($0)) \($0.bundlePaths())" }
+    }
+
+    func testTargetCaseFollowsSource() {
+        let results = GlossarySearchResults()
+        results.addResult(withSource: "Hello", target: "world", bundlePath: "a")
+        XCTAssertEqual(summary(results.targets(withSource: "hello")), ["World [\"a\"]"])
+    }
+
+    func testLookupIgnoresCaseAndSurroundingWhitespace() {
+        let results = GlossarySearchResults()
+        results.addResult(withSource: "HELLO", target: "World", bundlePath: "a")
+        XCTAssertEqual(summary(results.targets(withSource: "  Hello \n")), ["WORLD [\"a\"]"])
+    }
+
+    func testUnknownSourceGivesNoResults() {
+        let results = GlossarySearchResults()
+        results.addResult(withSource: "hello", target: "world", bundlePath: "a")
+        XCTAssertEqual(results.targets(withSource: "bye").count, 0)
+    }
+
+    func testSameTargetCollectsBundlePaths() {
+        let results = GlossarySearchResults()
+        results.addResult(withSource: "hello", target: "world", bundlePath: "a")
+        results.addResult(withSource: "hello", target: "world", bundlePath: "b")
+        results.addResult(withSource: "hello", target: "world", bundlePath: "a")
+        XCTAssertEqual(summary(results.targets(withSource: "hello")), ["world [\"a\", \"b\"]"])
+    }
+
+    func testSourcesDifferingOnlyInCaseShareTargets() {
+        let results = GlossarySearchResults()
+        results.addResult(withSource: "hello", target: "world", bundlePath: "a")
+        results.addResult(withSource: "HELLO", target: "world", bundlePath: "b")
+        let targets = results.targets(withSource: "hello").map { target($0) }
+        XCTAssertEqual(Set(targets), ["world", "WORLD"])
+    }
+
+    func testSortedByBundlePathCountDescending() {
+        let results = GlossarySearchResults()
+        results.addResult(withSource: "hello", target: "one", bundlePath: "a")
+        results.addResult(withSource: "hello", target: "three", bundlePath: "a")
+        results.addResult(withSource: "hello", target: "three", bundlePath: "b")
+        results.addResult(withSource: "hello", target: "three", bundlePath: "c")
+        results.addResult(withSource: "hello", target: "two", bundlePath: "a")
+        results.addResult(withSource: "hello", target: "two", bundlePath: "b")
+        XCTAssertEqual(results.targets(withSource: "hello").map { target($0) }, ["three", "two", "one"])
+    }
+
+    func testAddSearchResults() {
+        func row(_ source: String, _ target: String, _ bundlePath: String) -> GlossarySearchRow {
+            let r = GlossarySearchRow()
+            r.source = source
+            r.target = target
+            r.bundlePath = bundlePath
+            return r
+        }
+        let results = GlossarySearchResults()
+        results.addSearchResults([row("Hello", "world", "a"), row("hello", "World", "b"), row("bye", "ciao", "c")])
+        XCTAssertEqual(summary(results.targets(withSource: "hello")).sorted(), ["World [\"a\"]", "world [\"b\"]"])
+        XCTAssertEqual(summary(results.targets(withSource: "bye")), ["ciao [\"c\"]"])
+    }
+}

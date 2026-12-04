@@ -14,10 +14,10 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface GlossarySearchResults : NSObject
 
-- (void)addSearchResults:(NSArray<GlossarySearchRow*>*)results;
-- (void)addResultWithSource:(NSString *)source target:(NSString *)target bundlePath:(NSString *)bundlePath;
+- (void)addSearchResults:(NSArray<GlossarySearchRow*>*)results NS_SWIFT_NAME(addSearchResults(_:));
+- (void)addResultWithSource:(NSString *)source target:(NSString *)target bundlePath:(NSString *)bundlePath NS_SWIFT_NAME(addResult(withSource:target:bundlePath:));
 
-- (NSArray<GlossarySearchResult*> *)targetsWithSource:(NSString *)source;
+- (NSArray<GlossarySearchResult*> *)targetsWithSource:(NSString *)source NS_SWIFT_NAME(targets(withSource:));
 
 @end
 
