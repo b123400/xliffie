@@ -9,7 +9,6 @@
 #import "TargetMissingViewController.h"
 #import "File.h"
 #import "TranslationUtility.h"
-#import "LanguageSet.h"
 #import "Utilities.h"
 
 @interface TargetMissingViewController ()
