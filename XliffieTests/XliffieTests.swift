@@ -486,3 +486,52 @@ class FileIconTests: XCTestCase {
         check("Makefile")
     }
 }
+
+class SystemImageTests: XCTestCase {
+
+    func testSystemSymbol() {
+        let image = NSImage.systemImage(withFallbackNamed: "gear")
+        XCTAssertNotNil(image)
+        XCTAssertEqual(image?.size, NSImage(systemSymbolName: "gear", accessibilityDescription: nil)?.size)
+    }
+
+    func testFallsBackToNamedImage() {
+        // "Pangu" is in the app's asset catalog and is not an SF Symbol
+        XCTAssertNil(NSImage(systemSymbolName: "Pangu", accessibilityDescription: nil))
+        let image = NSImage.systemImage(withFallbackNamed: "Pangu")
+        XCTAssertNotNil(image)
+        XCTAssertTrue(image === NSImage(named: "Pangu"))
+    }
+
+    func testUnknownNameGivesNil() {
+        XCTAssertNil(NSImage.systemImage(withFallbackNamed: "no.such.image.xliffie"))
+    }
+
+    func testTintedImagePaintsOnlyOpaquePixels() {
+        // left half opaque black, right half transparent
+        let base = NSImage(size: NSSize(width: 4, height: 4), flipped: false) { _ in
+            NSColor.black.setFill()
+            NSRect(x: 0, y: 0, width: 2, height: 4).fill()
+            return true
+        }
+        let tinted = base.tintedImage(with: .red)
+        XCTAssertEqual(tinted.size, base.size)
+
+        let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 4, pixelsHigh: 4,
+                                   bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                                   colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+        NSGraphicsContext.saveGraphicsState()
+        NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
+        tinted.draw(in: NSRect(x: 0, y: 0, width: 4, height: 4))
+        NSGraphicsContext.restoreGraphicsState()
+
+        let left = rep.colorAt(x: 0, y: 1)!.usingColorSpace(.deviceRGB)!
+        XCTAssertGreaterThan(left.redComponent, 0.8)
+        XCTAssertLessThan(left.greenComponent, 0.2)
+        XCTAssertLessThan(left.blueComponent, 0.2)
+        XCTAssertGreaterThan(left.alphaComponent, 0.9)
+
+        let right = rep.colorAt(x: 3, y: 1)!
+        XCTAssertLessThan(right.alphaComponent, 0.1)
+    }
+}

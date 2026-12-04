@@ -12,8 +12,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface NSImage (SystemImage)
 
-+ (NSImage *)systemImageWithFallbackNamed:(NSString *)name;
-- (NSImage *)tintedImageWithColor:(NSColor *)color;
++ (nullable NSImage *)systemImageWithFallbackNamed:(NSString *)name NS_SWIFT_NAME(systemImage(withFallbackNamed:));
+- (NSImage *)tintedImageWithColor:(NSColor *)color NS_SWIFT_NAME(tintedImage(with:));
 
 @end
 
