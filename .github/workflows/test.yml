@@ -5,6 +5,11 @@ on:
     branches: [master]
   pull_request:
 
+# A newer push re-tests every commit anyway, so drop the older run.
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   commits:
     # On a pull request, test every commit (and the base) on its own, so a stack of
