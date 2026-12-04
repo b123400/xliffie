@@ -9,5 +9,5 @@
 #import <Foundation/Foundation.h>
 
 @interface NSString (Pangu)
-+ (NSString *)spacing:(NSString *)text;
++ (NSString *)spacing:(NSString *)text NS_SWIFT_NAME(spacing(_:));
 @end

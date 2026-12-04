@@ -216,3 +216,45 @@ class UtilitiesTests: XCTestCase {
         XCTAssertEqual(Set(seen), Set(NSLocale.availableLocaleIdentifiers))
     }
 }
+
+class PanguTests: XCTestCase {
+
+    func testSpacing() {
+        let cases: [(String, String)] = [
+            ("當你凝視著bug，bug也凝視著你", "當你凝視著 bug，bug 也凝視著你"),
+            ("與PM2.5相關", "與 PM2.5 相關"),
+            ("中文abc中文", "中文 abc 中文"),
+            ("abc中文abc", "abc 中文 abc"),
+            ("ひらがなとカタカナとABC", "ひらがなとカタカナと ABC"),
+            ("ㄅㄆㄇabc", "ㄅㄆㄇ abc"),
+            ("前面\"中文\"後面", "前面 \"中文\" 後面"),
+            ("前面'中文'後面", "前面 '中文' 後面"),
+            ("前面(中文)後面", "前面 (中文) 後面"),
+            ("前面(abc)後面", "前面 (abc) 後面"),
+            ("前面[123]後面", "前面 [123] 後面"),
+            ("前面{abc}後面", "前面 {abc} 後面"),
+            ("中文(abc)", "中文 (abc)"),
+            ("(abc)中文", "(abc) 中文"),
+            ("前面<abc>後面", "前面 <abc> 後面"),
+            ("前面#H2G2後面", "前面 #H2G2 後面"),
+            ("前面#標籤後面", "前面 #標籤後面"),
+            ("前面H2G2#後面", "前面 H2G2# 後面"),
+            ("前面%後面", "前面 % 後面"),
+            ("前面100%後面", "前面 100% 後面"),
+            ("前面$後面", "前面 $ 後面"),
+            ("前面/後面", "前面 / 後面"),
+            ("前面?後面", "前面? 後面"),
+            ("前面: 後面", "前面: 後面"),
+            ("前面@後面", "前面 @後面"),
+            ("plain english text", "plain english text"),
+            ("已經有 空格 的 text", "已經有 空格 的 text"),
+        ]
+        for (input, expected) in cases {
+            XCTAssertEqual(NSString.spacing(input), expected, input)
+        }
+    }
+
+    func testSpacingEmptyString() {
+        XCTAssertEqual(NSString.spacing(""), "")
+    }
+}
