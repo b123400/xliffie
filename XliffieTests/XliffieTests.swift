@@ -258,3 +258,54 @@ class PanguTests: XCTestCase {
         XCTAssertEqual(NSString.spacing(""), "")
     }
 }
+
+class GlossarySearchRowTests: XCTestCase {
+
+    private func row(_ source: String, _ target: String, _ bundlePath: String) -> GlossarySearchRow {
+        let r = GlossarySearchRow()
+        r.source = source
+        r.target = target
+        r.bundlePath = bundlePath
+        return r
+    }
+
+    func testEquality() {
+        XCTAssertEqual(row("a", "b", "c"), row("a", "b", "c"))
+        XCTAssertNotEqual(row("a", "b", "c"), row("x", "b", "c"))
+        XCTAssertNotEqual(row("a", "b", "c"), row("a", "x", "c"))
+        XCTAssertNotEqual(row("a", "b", "c"), row("a", "b", "x"))
+        XCTAssertFalse(row("a", "b", "c").isEqual("a"))
+        XCTAssertFalse(row("a", "b", "c").isEqual(nil))
+        // unset properties are nil, and nil is never equal to nil (Objective-C messaging semantics)
+        XCTAssertNotEqual(GlossarySearchRow(), GlossarySearchRow())
+    }
+
+    func testHash() {
+        let expected = ("a" as NSString).hash ^ ("b" as NSString).hash ^ ("c" as NSString).hash
+        XCTAssertEqual(row("a", "b", "c").hash, expected)
+        XCTAssertEqual(GlossarySearchRow().hash, 0)
+    }
+
+    func testCopy() {
+        let original = row("a", "b", "c")
+        let copy = original.copy() as! GlossarySearchRow
+        XCTAssertFalse(copy === original)
+        XCTAssertEqual(copy, original)
+        XCTAssertEqual(copy.source, "a")
+        XCTAssertEqual(copy.target, "b")
+        XCTAssertEqual(copy.bundlePath, "c")
+    }
+
+    func testDescription() {
+        XCTAssertEqual(row("a", "b", "c").description, "GlossarySearchRow, source = a target = b, bundlePath = c")
+        XCTAssertEqual(GlossarySearchRow().description, "GlossarySearchRow, source = (null) target = (null), bundlePath = (null)")
+    }
+
+    func testWorksAsSetMember() {
+        let set = NSMutableSet()
+        set.add(row("a", "b", "c"))
+        set.add(row("a", "b", "c"))
+        set.add(row("a", "b", "d"))
+        XCTAssertEqual(set.count, 2)
+    }
+}
