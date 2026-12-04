@@ -768,3 +768,36 @@ class TranslationPairGroupTests: XCTestCase {
         XCTAssertEqual(group.transUnitIdWithoutModifiers(), "x")
     }
 }
+
+class RoundedCornersViewTests: XCTestCase {
+    func testRadiusDefaultsTo16() {
+        let view = RoundedCornersView(frame: .zero)
+        XCTAssertEqual(view.radius, 16)
+        view.radius = 4
+        XCTAssertEqual(view.radius, 4)
+        view.radius = 0
+        XCTAssertEqual(view.radius, 16)
+    }
+
+    func testBackgroundColorDefaultsToWindowBackground() {
+        let view = RoundedCornersView(frame: .zero)
+        XCTAssertEqual(view.backgroundColor, NSColor.windowBackgroundColor)
+        view.backgroundColor = .red
+        XCTAssertEqual(view.backgroundColor, .red)
+        view.backgroundColor = nil
+        XCTAssertEqual(view.backgroundColor, NSColor.windowBackgroundColor)
+    }
+
+    func testDrawsRoundedRect() {
+        let view = RoundedCornersView(frame: NSRect(x: 0, y: 0, width: 100, height: 100))
+        view.backgroundColor = .red
+        let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds)!
+        view.cacheDisplay(in: view.bounds, to: rep)
+        XCTAssertEqual(rep.colorAt(x: 1, y: 1)?.alphaComponent, 0)
+        XCTAssertEqual(rep.colorAt(x: rep.pixelsWide / 2, y: rep.pixelsHigh / 2)?.alphaComponent, 1)
+    }
+
+    func testClassNameForInterfaceBuilder() {
+        XCTAssertTrue(NSClassFromString("RoundedCornersView") == RoundedCornersView.self)
+    }
+}
