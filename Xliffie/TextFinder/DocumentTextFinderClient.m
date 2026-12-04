@@ -7,7 +7,8 @@
 //
 
 #import "DocumentTextFinderClient.h"
-#import "DocumentTextFinderClientEntry.h"
+#import "TranslationPairGroup.h"
+#import "Xliffie-Swift.h"
 #import "BRTextAttachmentCell.h"
 #import "BRTextAttachmentFindResult.h"
 
