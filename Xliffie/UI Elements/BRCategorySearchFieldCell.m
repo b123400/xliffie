@@ -7,8 +7,7 @@
 //
 
 #import "BRCategorySearchFieldCell.h"
-#import "BRCategorySearchField.h"
-#import "NSImage+SystemImage.h"
+#import "Xliffie-Swift.h"
 
 //#define ICON_WIDTH 15
 #define ICON_GAP 2

@@ -3,4 +3,6 @@
 //
 
 #import "TranslationUtility.h"
-#import "Utilities.h"
+#import "File.h"
+#import "TranslationPair.h"
+#import "BRTextAttachmentCell.h"

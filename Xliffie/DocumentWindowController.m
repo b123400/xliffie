@@ -11,14 +11,11 @@
 #import "TargetMissingViewController.h"
 #import "TranslateServiceWindowController.h"
 #import "XclocDocument.h"
-#import "NSString+Pangu.h"
 #import "GlossaryWindowController.h"
 #import "BRProgressButton.h"
 #import "ProgressWindowController.h"
-#import "NSImage+SystemImage.h"
 #import "GlossaryManagerWindowController.h"
-#import "RoundedCornersView.h"
-#import "Utilities/Utilities.h"
+#import "Xliffie-Swift.h"
 
 #define DOCUMENT_WINDOW_MIN_SIZE NSMakeSize(600, 600)
 #define DOCUMENT_WINDOW_LAST_FRAME_KEY @"DOCUMENT_WINDOW_LAST_FRAME_KEY"

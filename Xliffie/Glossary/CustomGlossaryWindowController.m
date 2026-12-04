@@ -7,7 +7,6 @@
 //
 
 #import "CustomGlossaryWindowController.h"
-#import "Utilities.h"
 #import "ProgressLoadingWindowController.h"
 #import "Xliffie-Swift.h"
 
