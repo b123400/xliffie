@@ -7,7 +7,8 @@
 //
 
 #import <Cocoa/Cocoa.h>
-#import "Suggestion.h"
+
+@class Suggestion;
 
 NS_ASSUME_NONNULL_BEGIN
 
