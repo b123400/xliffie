@@ -605,3 +605,19 @@ class GlossaryFileRowTests: XCTestCase {
         XCTAssertTrue(fileRow.rows[0] === row)
     }
 }
+
+class GlossaryRowTests: XCTestCase {
+
+    func testDefaultsAndProperties() {
+        let row = GlossaryRow()
+        XCTAssertFalse(row.shouldApply)
+
+        let pair = TranslationPair()
+        row.translationPair = pair
+        row.glossary = "翻訳"
+        row.shouldApply = true
+        XCTAssertTrue(row.translationPair === pair)
+        XCTAssertEqual(row.glossary, "翻訳")
+        XCTAssertTrue(row.shouldApply)
+    }
+}
