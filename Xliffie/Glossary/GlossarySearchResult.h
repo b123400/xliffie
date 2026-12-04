@@ -15,7 +15,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong) NSString *target;
 @property (nonatomic, strong) NSMutableOrderedSet<NSString*> *bundlePathSet;
 
-- (void)addBundlePath:(NSString *)bundlePath;
+- (void)addBundlePath:(NSString *)bundlePath NS_SWIFT_NAME(addBundlePath(_:));
 
 - (NSArray<NSString *> *)bundlePaths;
 

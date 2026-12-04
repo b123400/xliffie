@@ -358,3 +358,39 @@ class GlossaryReverseSearchResultTests: XCTestCase {
         XCTAssertEqual(dict[result("a", "b")] as? String, "second")
     }
 }
+
+class GlossarySearchResultTests: XCTestCase {
+
+    func testStartsEmpty() {
+        let r = GlossarySearchResult()
+        XCTAssertEqual(r.bundlePaths(), [])
+        XCTAssertEqual(r.bundlePathCount(), 0)
+        XCTAssertEqual(r.bundlePathSet.count, 0)
+    }
+
+    func testAddBundlePathKeepsOrderAndSkipsDuplicates() {
+        let r = GlossarySearchResult()
+        r.addBundlePath("b")
+        r.addBundlePath("a")
+        r.addBundlePath("b")
+        XCTAssertEqual(r.bundlePaths(), ["b", "a"])
+        XCTAssertEqual(r.bundlePathCount(), 2)
+        XCTAssertTrue(r.bundlePathSet.contains("a"))
+    }
+
+    func testBundlePathCountIsKeyValueCodable() {
+        // GlossarySearchResults sorts on this key with an NSSortDescriptor
+        let r = GlossarySearchResult()
+        r.addBundlePath("a")
+        r.addBundlePath("b")
+        XCTAssertEqual(r.value(forKey: "bundlePathCount") as? NSNumber, 2)
+    }
+
+    func testDescription() {
+        let r = GlossarySearchResult()
+        r.target = "T"
+        r.addBundlePath("a")
+        r.addBundlePath("b")
+        XCTAssertEqual(r.description, "GlossarySearchResult, target = T, bundlePath = \((["a", "b"] as NSArray).description)")
+    }
+}
