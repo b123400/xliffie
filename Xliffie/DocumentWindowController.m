@@ -14,7 +14,6 @@
 #import "GlossaryWindowController.h"
 #import "BRProgressButton.h"
 #import "ProgressWindowController.h"
-#import "NSImage+SystemImage.h"
 #import "GlossaryManagerWindowController.h"
 #import "RoundedCornersView.h"
 #import "Xliffie-Swift.h"

@@ -3,4 +3,3 @@
 //
 
 #import "TranslationUtility.h"
-#import "NSImage+SystemImage.h"
