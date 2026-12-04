@@ -465,3 +465,24 @@ class GlossarySearchResultsTests: XCTestCase {
         XCTAssertEqual(summary(results.targets(withSource: "bye")), ["ciao [\"c\"]"])
     }
 }
+
+class FileIconTests: XCTestCase {
+
+    private func check(_ path: String, file: StaticString = #file, line: UInt = #line) {
+        let s = NSAttributedString.attributedString(withFileIcon: path)
+        // icon attachment, a space, then the path
+        XCTAssertEqual(s.string, "\u{FFFC} " + path, file: file, line: line)
+        let attachment = s.attribute(.attachment, at: 0, effectiveRange: nil) as? NSTextAttachment
+        XCTAssertNotNil(attachment?.image, file: file, line: line)
+        XCTAssertEqual(attachment?.bounds, CGRect(x: 0, y: -3, width: 16, height: 16), file: file, line: line)
+        XCTAssertNil(s.attribute(.attachment, at: 1, effectiveRange: nil), file: file, line: line)
+    }
+
+    func testFileWithExtension() {
+        check("en.lproj/Main.storyboard")
+    }
+
+    func testFileWithoutExtension() {
+        check("Makefile")
+    }
+}

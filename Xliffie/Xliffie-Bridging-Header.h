@@ -3,3 +3,4 @@
 //
 
 #import "TranslationUtility.h"
+#import "NSAttributedString+FileIcon.h"

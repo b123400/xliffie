@@ -12,7 +12,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface NSAttributedString (FileIcon)
 
-+ (NSAttributedString *)attributedStringWithFileIcon:(NSString *)path;
++ (NSAttributedString *)attributedStringWithFileIcon:(NSString *)path NS_SWIFT_NAME(attributedString(withFileIcon:));
 
 @end
 
