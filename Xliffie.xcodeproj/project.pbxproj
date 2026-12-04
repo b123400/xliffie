@@ -114,7 +114,7 @@
 		CFB58D0E2B92040B006E211F /* ProgressLoadingWindowController.xib in Resources */ = {isa = PBXBuildFile; fileRef = CFB58D102B92040B006E211F /* ProgressLoadingWindowController.xib */; };
 		CFC6CC602702E8E300F7850C /* GlossaryWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = CFC6CC5E2702E8E300F7850C /* GlossaryWindowController.m */; };
 		CFC6CC642703152400F7850C /* GlossaryRow.m in Sources */ = {isa = PBXBuildFile; fileRef = CFC6CC632703152400F7850C /* GlossaryRow.m */; };
-		CFC6CC672703163700F7850C /* GlossaryFileRow.m in Sources */ = {isa = PBXBuildFile; fileRef = CFC6CC662703163700F7850C /* GlossaryFileRow.m */; };
+		CFC6CC672703163700F7850C /* GlossaryFileRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFC6CC662703163700F7850C /* GlossaryFileRow.swift */; };
 		CFCD4B341A6D0C7200BA8826 /* DocumentWindow.m in Sources */ = {isa = PBXBuildFile; fileRef = CFCD4B331A6D0C7200BA8826 /* DocumentWindow.m */; };
 		CFD234FA1A5E44C700B52088 /* XMLOutlineView.m in Sources */ = {isa = PBXBuildFile; fileRef = CFD234F91A5E44C700B52088 /* XMLOutlineView.m */; };
 		CFD4C7562B8B602600CC6750 /* ProgressLoadingWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = CFD4C7542B8B602600CC6750 /* ProgressLoadingWindowController.m */; };
@@ -303,8 +303,7 @@
 		CFC6CC5E2702E8E300F7850C /* GlossaryWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GlossaryWindowController.m; sourceTree = "<group>"; };
 		CFC6CC622703152400F7850C /* GlossaryRow.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GlossaryRow.h; sourceTree = "<group>"; };
 		CFC6CC632703152400F7850C /* GlossaryRow.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GlossaryRow.m; sourceTree = "<group>"; };
-		CFC6CC652703163700F7850C /* GlossaryFileRow.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GlossaryFileRow.h; sourceTree = "<group>"; };
-		CFC6CC662703163700F7850C /* GlossaryFileRow.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GlossaryFileRow.m; sourceTree = "<group>"; };
+		CFC6CC662703163700F7850C /* GlossaryFileRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlossaryFileRow.swift; sourceTree = "<group>"; };
 		CFCD4B321A6D0C7200BA8826 /* DocumentWindow.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DocumentWindow.h; sourceTree = "<group>"; };
 		CFCD4B331A6D0C7200BA8826 /* DocumentWindow.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DocumentWindow.m; sourceTree = "<group>"; };
 		CFD234F81A5E44C700B52088 /* XMLOutlineView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = XMLOutlineView.h; sourceTree = "<group>"; };
@@ -506,8 +505,7 @@
 				CFC6CC5D2702E8E300F7850C /* GlossaryWindowController.h */,
 				CFC6CC5E2702E8E300F7850C /* GlossaryWindowController.m */,
 				CF5E5A63270744B900B8A90A /* GlossaryWindowController.xib */,
-				CFC6CC652703163700F7850C /* GlossaryFileRow.h */,
-				CFC6CC662703163700F7850C /* GlossaryFileRow.m */,
+				CFC6CC662703163700F7850C /* GlossaryFileRow.swift */,
 				CFC6CC622703152400F7850C /* GlossaryRow.h */,
 				CFC6CC632703152400F7850C /* GlossaryRow.m */,
 				CF2225592A5EA41D00F08515 /* GlossaryDatabase.h */,
@@ -897,7 +895,7 @@
 				CF94FCA81A5C37A900EE8BD5 /* TranslationPair.m in Sources */,
 				CFC6CC602702E8E300F7850C /* GlossaryWindowController.m in Sources */,
 				CF50085429DBADBA007EF23A /* BRCategorySearchFieldCell.m in Sources */,
-				CFC6CC672703163700F7850C /* GlossaryFileRow.m in Sources */,
+				CFC6CC672703163700F7850C /* GlossaryFileRow.swift in Sources */,
 				CF22255B2A5EA41D00F08515 /* GlossaryDatabase.m in Sources */,
 				032B00DDF4484F428F403A22 /* Translator.swift in Sources */,
 				6C53E7C8B5534B6D9B317E58 /* GoogleTranslator.swift in Sources */,
