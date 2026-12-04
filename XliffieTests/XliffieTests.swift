@@ -801,3 +801,20 @@ class RoundedCornersViewTests: XCTestCase {
         XCTAssertTrue(NSClassFromString("RoundedCornersView") == RoundedCornersView.self)
     }
 }
+
+class SuggestionsCellViewTests: XCTestCase {
+    func testClassNameForInterfaceBuilder() {
+        XCTAssertTrue(NSClassFromString("SuggestionsCellView") == SuggestionsCellView.self)
+        XCTAssertTrue(SuggestionsCellView.self.isSubclass(of: NSTableCellView.self))
+    }
+
+    func testSecondaryLabelIsWeak() {
+        let cell = SuggestionsCellView(frame: .zero)
+        autoreleasepool {
+            let label = NSTextField(labelWithString: "x")
+            cell.secondaryLabel = label
+            XCTAssertTrue(cell.secondaryLabel === label)
+        }
+        XCTAssertNil(cell.value(forKey: "secondaryLabel"))
+    }
+}
