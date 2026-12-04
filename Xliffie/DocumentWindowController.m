@@ -15,7 +15,6 @@
 #import "BRProgressButton.h"
 #import "ProgressWindowController.h"
 #import "GlossaryManagerWindowController.h"
-#import "RoundedCornersView.h"
 #import "Xliffie-Swift.h"
 
 #define DOCUMENT_WINDOW_MIN_SIZE NSMakeSize(600, 600)
