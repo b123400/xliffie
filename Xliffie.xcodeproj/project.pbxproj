@@ -18,7 +18,7 @@
 		CF0AB5912A755EDF00D61101 /* GlossaryDownloadWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = CF0AB58F2A755EDF00D61101 /* GlossaryDownloadWindowController.m */; };
 		CF12DB49293E4C5F00F9C760 /* Suggestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF12DB48293E4C5F00F9C760 /* Suggestion.swift */; };
 		CF12DB4C293E5A2D00F9C760 /* RoundedCornersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF12DB4B293E5A2D00F9C760 /* RoundedCornersView.swift */; };
-		CF12DB4F293EF89C00F9C760 /* SuggestionsCellView.m in Sources */ = {isa = PBXBuildFile; fileRef = CF12DB4E293EF89C00F9C760 /* SuggestionsCellView.m */; };
+		CF12DB4F293EF89C00F9C760 /* SuggestionsCellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF12DB4E293EF89C00F9C760 /* SuggestionsCellView.swift */; };
 		CF12DB53293F1B8200F9C760 /* NSAttributedString+FileIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF12DB52293F1B8200F9C760 /* NSAttributedString+FileIcon.swift */; };
 		CF16E0852A7559CB002D5C48 /* GlossaryManagerWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = CF16E0832A7559CB002D5C48 /* GlossaryManagerWindowController.m */; };
 		CF1BEBE229D565740000BD59 /* DocumentTextFinderClientEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF1BEBE129D565740000BD59 /* DocumentTextFinderClientEntry.swift */; };
@@ -160,8 +160,7 @@
 		CF0AB58F2A755EDF00D61101 /* GlossaryDownloadWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GlossaryDownloadWindowController.m; sourceTree = "<group>"; };
 		CF12DB48293E4C5F00F9C760 /* Suggestion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Suggestion.swift; path = Suggestions/Suggestion.swift; sourceTree = "<group>"; };
 		CF12DB4B293E5A2D00F9C760 /* RoundedCornersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundedCornersView.swift; sourceTree = "<group>"; };
-		CF12DB4D293EF89C00F9C760 /* SuggestionsCellView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = SuggestionsCellView.h; path = Suggestions/SuggestionsCellView.h; sourceTree = "<group>"; };
-		CF12DB4E293EF89C00F9C760 /* SuggestionsCellView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SuggestionsCellView.m; path = Suggestions/SuggestionsCellView.m; sourceTree = "<group>"; };
+		CF12DB4E293EF89C00F9C760 /* SuggestionsCellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SuggestionsCellView.swift; path = Suggestions/SuggestionsCellView.swift; sourceTree = "<group>"; };
 		CF12DB52293F1B8200F9C760 /* NSAttributedString+FileIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSAttributedString+FileIcon.swift"; sourceTree = "<group>"; };
 		CF16E0822A7559CB002D5C48 /* GlossaryManagerWindowController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GlossaryManagerWindowController.h; sourceTree = "<group>"; };
 		CF16E0832A7559CB002D5C48 /* GlossaryManagerWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GlossaryManagerWindowController.m; sourceTree = "<group>"; };
@@ -400,8 +399,7 @@
 				CF5AB3C0293DCE6200C8AC7B /* SuggestionsWindowController.m */,
 				CF5AB3C1293DCE6200C8AC7B /* SuggestionsWindowController.xib */,
 				CF12DB48293E4C5F00F9C760 /* Suggestion.swift */,
-				CF12DB4D293EF89C00F9C760 /* SuggestionsCellView.h */,
-				CF12DB4E293EF89C00F9C760 /* SuggestionsCellView.m */,
+				CF12DB4E293EF89C00F9C760 /* SuggestionsCellView.swift */,
 				CF2DF14C2A827B0D00346BE9 /* SuggestionTableView.h */,
 				CF2DF14D2A827B0D00346BE9 /* SuggestionTableView.m */,
 			);
@@ -832,7 +830,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				CF12DB4F293EF89C00F9C760 /* SuggestionsCellView.m in Sources */,
+				CF12DB4F293EF89C00F9C760 /* SuggestionsCellView.swift in Sources */,
 				CF92FB941C24037B00700D3E /* TargetMissingViewController.m in Sources */,
 				CFF4AE2E2A79577A00C50D8A /* GlossarySearchResults.swift in Sources */,
 				CF5682EB1A6AFB9800E0DEDD /* DocumentWindowController.m in Sources */,

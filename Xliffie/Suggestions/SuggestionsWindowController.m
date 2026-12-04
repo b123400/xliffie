@@ -7,7 +7,6 @@
 //
 
 #import "SuggestionsWindowController.h"
-#import "SuggestionsCellView.h"
 #import "Xliffie-Swift.h"
 
 @interface SuggestionsWindowController () <NSTableViewDelegate, NSTableViewDataSource>
