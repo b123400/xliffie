@@ -1,0 +1,52 @@
+name: Tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  commits:
+    # On a pull request, test every commit (and the base) on its own, so a stack of
+    # "add tests" / "migrate" commits shows the same tests passing before and after.
+    runs-on: ubuntu-latest
+    outputs:
+      shas: ${{ steps.list.outputs.shas }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: list
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ -n "$BASE" ]; then
+            BASE=$(git merge-base "$BASE" "$HEAD")
+            shas=$( (echo "$BASE"; git rev-list --reverse "$BASE..$HEAD") | jq -R . | jq -sc .)
+          else
+            shas=$(jq -cn --arg s "$HEAD" '[$s]')
+          fi
+          echo "shas=$shas" >> "$GITHUB_OUTPUT"
+
+  test:
+    needs: commits
+    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        sha: ${{ fromJSON(needs.commits.outputs.shas) }}
+    name: test ${{ matrix.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.sha }}
+      - run: git log -1 --format='%h %s'
+      - run: cp Xliffie/APIKeys.sample.h Xliffie/APIKeys.h
+      - run: xcodebuild -version
+      - run: |
+          xcodebuild test \
+            -project Xliffie.xcodeproj \
+            -scheme Xliffie \
+            -destination 'platform=macOS' \
+            CODE_SIGNING_ALLOWED=NO
