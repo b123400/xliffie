@@ -309,3 +309,52 @@ class GlossarySearchRowTests: XCTestCase {
         XCTAssertEqual(set.count, 2)
     }
 }
+
+class GlossaryReverseSearchResultTests: XCTestCase {
+
+    private func result(_ source: String, _ bundlePath: String) -> GlossaryReverseSearchResult {
+        let r = GlossaryReverseSearchResult()
+        r.source = source
+        r.bundlePath = bundlePath
+        return r
+    }
+
+    func testEquality() {
+        XCTAssertEqual(result("a", "b"), result("a", "b"))
+        XCTAssertNotEqual(result("a", "b"), result("x", "b"))
+        XCTAssertNotEqual(result("a", "b"), result("a", "x"))
+        XCTAssertFalse(result("a", "b").isEqual("a"))
+        XCTAssertFalse(result("a", "b").isEqual(nil))
+        // unset properties are nil, and nil is never equal to nil (Objective-C messaging semantics)
+        XCTAssertNotEqual(GlossaryReverseSearchResult(), GlossaryReverseSearchResult())
+    }
+
+    func testHash() {
+        XCTAssertEqual(result("a", "b").hash, ("a" as NSString).hash ^ ("b" as NSString).hash)
+        XCTAssertEqual(GlossaryReverseSearchResult().hash, 0)
+    }
+
+    func testCopy() {
+        let original = result("a", "b")
+        let copy = original.copy() as! GlossaryReverseSearchResult
+        XCTAssertFalse(copy === original)
+        XCTAssertEqual(copy, original)
+        XCTAssertEqual(copy.source, "a")
+        XCTAssertEqual(copy.bundlePath, "b")
+    }
+
+    func testDescription() {
+        XCTAssertEqual(result("a", "b").description, "GlossaryReverseSearchResult, source = a, bundlePath = b")
+        XCTAssertEqual(GlossaryReverseSearchResult().description, "GlossaryReverseSearchResult, source = (null), bundlePath = (null)")
+    }
+
+    func testWorksAsDictionaryKey() {
+        // GlossaryDatabase keys an NSMutableDictionary with these
+        let dict = NSMutableDictionary()
+        dict[result("a", "b")] = "first"
+        dict[result("a", "b")] = "second"
+        dict[result("a", "c")] = "third"
+        XCTAssertEqual(dict.count, 2)
+        XCTAssertEqual(dict[result("a", "b")] as? String, "second")
+    }
+}
