@@ -3,5 +3,4 @@
 //
 
 #import "TranslationUtility.h"
-#import "GlossarySearchRow.h"
 #import "GlossaryReverseSearchResult.h"

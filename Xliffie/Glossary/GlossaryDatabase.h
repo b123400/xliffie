@@ -7,7 +7,6 @@
 //
 
 #import <Foundation/Foundation.h>
-#import "GlossarySearchRow.h"
 
 @class GlossarySearchResults;
 
