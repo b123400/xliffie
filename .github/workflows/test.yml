@@ -43,6 +43,8 @@ jobs:
           ref: ${{ matrix.sha }}
       - run: git log -1 --format='%h %s'
       - run: cp Xliffie/APIKeys.sample.h Xliffie/APIKeys.h
+      # Use the newest non-beta Xcode on the runner, closest to what Xcode Cloud builds with.
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)"
       - run: xcodebuild -version
       - run: |
           xcodebuild test \
