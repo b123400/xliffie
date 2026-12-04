@@ -14,7 +14,6 @@
 #import "NSAttributedString+FileIcon.h"
 #import "DocumentTextFinderClient.h"
 #import "GlossaryDatabase.h"
-#import "GlossarySearchResult.h"
 #import "XclocDocument.h"
 #import "TranslationPairGroup.h"
 #import "Xliffie-Swift.h"
