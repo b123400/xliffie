@@ -8,7 +8,6 @@
 
 #import "GlossaryDatabase.h"
 #import <sqlite3.h>
-#import "GlossaryReverseSearchResult.h"
 #import "Xliffie-Swift.h"
 
 @interface GlossaryDatabase ()
