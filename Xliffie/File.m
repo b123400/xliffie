@@ -9,7 +9,7 @@
 #import "File.h"
 #import "TranslationPair.h"
 #import "Document.h"
-#import "TranslationPairGroup.h"
+#import "Xliffie-Swift.h"
 
 @interface File ()
 

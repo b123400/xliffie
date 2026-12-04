@@ -14,7 +14,6 @@
 #import "DocumentTextFinderClient.h"
 #import "GlossaryDatabase.h"
 #import "XclocDocument.h"
-#import "TranslationPairGroup.h"
 #import "Xliffie-Swift.h"
 
 @interface DocumentViewController () <SuggestionsWindowControllerDelegate>
