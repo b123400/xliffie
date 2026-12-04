@@ -49,3 +49,25 @@ class XliffieTests: XCTestCase {
         XCTAssertEqual(Utilities.applyFormat(.initialUpper, to: "heLLo"), "Hello")
     }
 }
+
+class LanguageSetTests: XCTestCase {
+
+    func testSubLanguagesStartEmptyAndAreMutable() {
+        let set = LanguageSet()
+        XCTAssertEqual(set.subLanguages.count, 0)
+
+        set.mainLanguage = "zh_Hant"
+        set.subLanguages.add("zh_Hant_HK")
+        set.subLanguages.add("zh_Hant_TW")
+
+        XCTAssertEqual(set.mainLanguage, "zh_Hant")
+        XCTAssertEqual(set.subLanguages, ["zh_Hant_HK", "zh_Hant_TW"] as NSMutableArray)
+    }
+
+    func testEachSetHasItsOwnSubLanguages() {
+        let a = LanguageSet()
+        let b = LanguageSet()
+        a.subLanguages.add("en_GB")
+        XCTAssertEqual(b.subLanguages.count, 0)
+    }
+}
