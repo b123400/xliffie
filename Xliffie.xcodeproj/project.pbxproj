@@ -30,7 +30,6 @@
 		CF29CCA72F505380007EE1BD /* Cache in Frameworks */ = {isa = PBXBuildFile; productRef = CF29CCA62F505380007EE1BD /* Cache */; };
 		CF2DF14E2A827B0D00346BE9 /* SuggestionTableView.m in Sources */ = {isa = PBXBuildFile; fileRef = CF2DF14D2A827B0D00346BE9 /* SuggestionTableView.m */; };
 		CF2DF1572A83DAAA00346BE9 /* Utilities.m in Sources */ = {isa = PBXBuildFile; fileRef = CF2DF1562A83DAAA00346BE9 /* Utilities.m */; };
-		CF2DF1582A83DAEF00346BE9 /* Utilities.m in Sources */ = {isa = PBXBuildFile; fileRef = CF2DF1562A83DAAA00346BE9 /* Utilities.m */; };
 		CF34B75A1AADE00A00C6A58E /* TranslationTargetCell.m in Sources */ = {isa = PBXBuildFile; fileRef = CF34B7591AADE00A00C6A58E /* TranslationTargetCell.m */; };
 		CF46776C2AF12A5E00DA47F2 /* BRTextAttachmentFindResult.m in Sources */ = {isa = PBXBuildFile; fileRef = CF46776B2AF12A5E00DA47F2 /* BRTextAttachmentFindResult.m */; };
 		CF50085429DBADBA007EF23A /* BRCategorySearchFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = CF50085329DBADBA007EF23A /* BRCategorySearchFieldCell.m */; };
@@ -47,7 +46,7 @@
 		CF5FC89B1A5ABFF700538E60 /* Document.m in Sources */ = {isa = PBXBuildFile; fileRef = CF5FC89A1A5ABFF700538E60 /* Document.m */; };
 		CF5FC89D1A5ABFF700538E60 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CF5FC89C1A5ABFF700538E60 /* Images.xcassets */; };
 		CF5FC8A01A5ABFF700538E60 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = CF5FC89E1A5ABFF700538E60 /* Main.storyboard */; };
-		CF5FC8AC1A5ABFF700538E60 /* XliffieTests.m in Sources */ = {isa = PBXBuildFile; fileRef = CF5FC8AB1A5ABFF700538E60 /* XliffieTests.m */; };
+		CF5FC8AC1A5ABFF700538E60 /* XliffieTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF5FC8AB1A5ABFF700538E60 /* XliffieTests.swift */; };
 		CF610CF72A978AC00026AAC5 /* GlossaryManagerWindowController.xib in Resources */ = {isa = PBXBuildFile; fileRef = CF610CF92A978AC00026AAC5 /* GlossaryManagerWindowController.xib */; };
 		CF610CFA2A978AC50026AAC5 /* GlossaryDownloadWindowController.xib in Resources */ = {isa = PBXBuildFile; fileRef = CF610CFC2A978AC50026AAC5 /* GlossaryDownloadWindowController.xib */; };
 		CF660EF31C5401B2007A0B28 /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = CF660EF21C5401B2007A0B28 /* Credits.rtf */; };
@@ -218,7 +217,7 @@
 		CF5FC89F1A5ABFF700538E60 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		CF5FC8A51A5ABFF700538E60 /* XliffieTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = XliffieTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CF5FC8AA1A5ABFF700538E60 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		CF5FC8AB1A5ABFF700538E60 /* XliffieTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = XliffieTests.m; sourceTree = "<group>"; };
+		CF5FC8AB1A5ABFF700538E60 /* XliffieTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XliffieTests.swift; sourceTree = "<group>"; };
 		CF610CF82A978AC00026AAC5 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/GlossaryManagerWindowController.xib; sourceTree = "<group>"; };
 		CF610CFB2A978AC50026AAC5 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/GlossaryDownloadWindowController.xib; sourceTree = "<group>"; };
 		CF610CFE2A978ACA0026AAC5 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/GlossaryManagerWindowController.strings; sourceTree = "<group>"; };
@@ -498,7 +497,7 @@
 		CF5FC8A81A5ABFF700538E60 /* XliffieTests */ = {
 			isa = PBXGroup;
 			children = (
-				CF5FC8AB1A5ABFF700538E60 /* XliffieTests.m */,
+				CF5FC8AB1A5ABFF700538E60 /* XliffieTests.swift */,
 				CF5FC8A91A5ABFF700538E60 /* Supporting Files */,
 			);
 			path = XliffieTests;
@@ -931,8 +930,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				CF2DF1582A83DAEF00346BE9 /* Utilities.m in Sources */,
-				CF5FC8AC1A5ABFF700538E60 /* XliffieTests.m in Sources */,
+				CF5FC8AC1A5ABFF700538E60 /* XliffieTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1147,6 +1145,7 @@
 				CURRENT_PROJECT_VERSION = 240;
 				DEVELOPMENT_TEAM = 3P89U4ZCGD;
 				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_TESTABILITY = YES;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(PROJECT_DIR)/Xliffie",
@@ -1225,8 +1224,11 @@
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 11.0;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "XliffieTests/XliffieTests-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Xliffie.app/Contents/MacOS/Xliffie";
 			};
 			name = Debug;
@@ -1249,8 +1251,11 @@
 					"@executable_path/../Frameworks",
 					"@loader_path/../Frameworks",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 11.0;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "XliffieTests/XliffieTests-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Xliffie.app/Contents/MacOS/Xliffie";
 			};
 			name = Release;
