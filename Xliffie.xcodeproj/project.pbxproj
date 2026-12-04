@@ -28,7 +28,7 @@
 		CF22255D2A5EF54D00F08515 /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = CF22255C2A5EF53E00F08515 /* libsqlite3.tbd */; };
 		CF2498492ADF6F5300285DB2 /* NSTextView+CopyAttachment.m in Sources */ = {isa = PBXBuildFile; fileRef = CF2498482ADF6F5300285DB2 /* NSTextView+CopyAttachment.m */; };
 		CF29CCA72F505380007EE1BD /* Cache in Frameworks */ = {isa = PBXBuildFile; productRef = CF29CCA62F505380007EE1BD /* Cache */; };
-		CF2DF14E2A827B0D00346BE9 /* SuggestionTableView.m in Sources */ = {isa = PBXBuildFile; fileRef = CF2DF14D2A827B0D00346BE9 /* SuggestionTableView.m */; };
+		CF2DF14E2A827B0D00346BE9 /* SuggestionTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF2DF14D2A827B0D00346BE9 /* SuggestionTableView.swift */; };
 		CF2DF1572A83DAAA00346BE9 /* Utilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF2DF1562A83DAAA00346BE9 /* Utilities.swift */; };
 		CF34B75A1AADE00A00C6A58E /* TranslationTargetCell.m in Sources */ = {isa = PBXBuildFile; fileRef = CF34B7591AADE00A00C6A58E /* TranslationTargetCell.m */; };
 		CF46776C2AF12A5E00DA47F2 /* BRTextAttachmentFindResult.m in Sources */ = {isa = PBXBuildFile; fileRef = CF46776B2AF12A5E00DA47F2 /* BRTextAttachmentFindResult.m */; };
@@ -174,8 +174,7 @@
 		CF22255C2A5EF53E00F08515 /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.tbd; path = usr/lib/libsqlite3.tbd; sourceTree = SDKROOT; };
 		CF2498472ADF6F5300285DB2 /* NSTextView+CopyAttachment.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NSTextView+CopyAttachment.h"; sourceTree = "<group>"; };
 		CF2498482ADF6F5300285DB2 /* NSTextView+CopyAttachment.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "NSTextView+CopyAttachment.m"; sourceTree = "<group>"; };
-		CF2DF14C2A827B0D00346BE9 /* SuggestionTableView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = SuggestionTableView.h; path = Suggestions/SuggestionTableView.h; sourceTree = "<group>"; };
-		CF2DF14D2A827B0D00346BE9 /* SuggestionTableView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SuggestionTableView.m; path = Suggestions/SuggestionTableView.m; sourceTree = "<group>"; };
+		CF2DF14D2A827B0D00346BE9 /* SuggestionTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SuggestionTableView.swift; path = Suggestions/SuggestionTableView.swift; sourceTree = "<group>"; };
 		CF2DF1562A83DAAA00346BE9 /* Utilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utilities.swift; sourceTree = "<group>"; };
 		CF34B7581AADE00A00C6A58E /* TranslationTargetCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TranslationTargetCell.h; sourceTree = "<group>"; };
 		CF34B7591AADE00A00C6A58E /* TranslationTargetCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TranslationTargetCell.m; sourceTree = "<group>"; };
@@ -400,8 +399,7 @@
 				CF5AB3C1293DCE6200C8AC7B /* SuggestionsWindowController.xib */,
 				CF12DB48293E4C5F00F9C760 /* Suggestion.swift */,
 				CF12DB4E293EF89C00F9C760 /* SuggestionsCellView.swift */,
-				CF2DF14C2A827B0D00346BE9 /* SuggestionTableView.h */,
-				CF2DF14D2A827B0D00346BE9 /* SuggestionTableView.m */,
+				CF2DF14D2A827B0D00346BE9 /* SuggestionTableView.swift */,
 			);
 			name = Suggestions;
 			sourceTree = "<group>";
@@ -851,7 +849,7 @@
 				CF5682EF1A6B11C700E0DEDD /* DetailViewController.m in Sources */,
 				CFD234FA1A5E44C700B52088 /* XMLOutlineView.m in Sources */,
 				CF0AB5912A755EDF00D61101 /* GlossaryDownloadWindowController.m in Sources */,
-				CF2DF14E2A827B0D00346BE9 /* SuggestionTableView.m in Sources */,
+				CF2DF14E2A827B0D00346BE9 /* SuggestionTableView.swift in Sources */,
 				CF99B3412B6BE0480025B1C2 /* CustomGlossaryWindowController.m in Sources */,
 				CF5FC89B1A5ABFF700538E60 /* Document.m in Sources */,
 				CFF4AE282A790BD100C50D8A /* GlossaryReverseSearchResult.swift in Sources */,
