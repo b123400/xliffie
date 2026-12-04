@@ -535,3 +535,59 @@ class SystemImageTests: XCTestCase {
         XCTAssertLessThan(right.alphaComponent, 0.1)
     }
 }
+
+class SuggestionTests: XCTestCase {
+
+    // Suggestion uses NSLocalizedString, which reads the app's (main bundle's) strings.
+    private func localized(_ key: String) -> String {
+        return Bundle.main.localizedString(forKey: key, value: nil, table: nil)
+    }
+
+    func testDefaults() {
+        let s = Suggestion()
+        XCTAssertEqual(s.source, .glossary)
+        XCTAssertEqual(s.appleGlossaryHitCount, 0)
+    }
+
+    func testGlossary() {
+        let s = Suggestion()
+        s.source = .glossary
+        XCTAssertEqual(s.stringForDisplay()?.string, localized("From 📚Glossary"))
+    }
+
+    func testAppleGlossary() {
+        let s = Suggestion()
+        s.source = .appleGlossary
+        s.appleGlossaryHitCount = 3
+        XCTAssertEqual(s.stringForDisplay()?.string, String(format: localized("From  Apple Glossary (%ld)"), 3))
+    }
+
+    func testCustomGlossary() {
+        let s = Suggestion()
+        s.source = .customGlossary
+        XCTAssertEqual(s.stringForDisplay()?.string, localized("From 📖Custom Glossary"))
+    }
+
+    func testFile() {
+        let file = File()
+        file.original = "en.lproj/Main.storyboard"
+        let s = Suggestion()
+        s.source = .file
+        s.sourceFile = file
+
+        let display = s.stringForDisplay()
+        let expected = NSMutableAttributedString(string: localized("From %@"))
+        expected.replaceCharacters(in: (expected.string as NSString).range(of: "%@"),
+                                   with: NSAttributedString.attributedString(withFileIcon: file.original))
+        XCTAssertEqual(display?.string, expected.string)
+        let iconIndex = (display!.string as NSString).range(of: "\u{FFFC}").location
+        XCTAssertNotEqual(iconIndex, NSNotFound)
+        XCTAssertTrue(display?.attribute(.attachment, at: iconIndex, effectiveRange: nil) is NSTextAttachment)
+    }
+
+    func testFileWithoutSourceFileGivesNil() {
+        let s = Suggestion()
+        s.source = .file
+        XCTAssertNil(s.stringForDisplay())
+    }
+}

@@ -3,3 +3,5 @@
 //
 
 #import "TranslationUtility.h"
+#import "File.h"
+#import "Suggestion.h"
