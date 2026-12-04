@@ -21,7 +21,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, nullable, strong) NSString *groupModifierKey;
 
-+ (NSArray*)groupsWithTranslationPairs:(NSArray<TranslationPair*>*)pairs;
++ (NSArray*)groupsWithTranslationPairs:(NSArray<TranslationPair*>*)pairs NS_SWIFT_NAME(groups(withTranslationPairs:));
 
 - (NSString *)transUnitIdWithoutModifiers;
 

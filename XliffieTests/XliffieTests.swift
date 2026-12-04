@@ -682,3 +682,89 @@ class DocumentTextFinderClientEntryTests: XCTestCase {
         XCTAssertTrue(entry.pair === other, "an explicit pair wins over the group's")
     }
 }
+
+class TranslationPairGroupTests: XCTestCase {
+
+    // A pair whose source text is its trans-unit id, to make the structure easy to read.
+    private func pairs(_ ids: [String]) -> [TranslationPair] {
+        return ids.map { id in
+            let xml = "<trans-unit id=\"\(id)\"><source>\(id)</source></trans-unit>"
+            return TranslationPair(xmlElement: try! XMLElement(xmlString: xml))
+        }
+    }
+
+    // pathName[groupModifierKey]=mainPair{children}, or the source of a bare pair
+    private func describe(_ item: Any) -> String {
+        if let pair = item as? TranslationPair {
+            return pair.source
+        }
+        let group = item as! TranslationPairGroup
+        var s = "\(group.pathName ?? "-")[\(group.groupModifierKey ?? "-")]"
+        if let main = group.mainPair {
+            s += "=\(main.source!)"
+        }
+        let children = (group.children as NSArray?) as? [Any] ?? []
+        return s + "{" + children.map(describe).joined(separator: ", ") + "}"
+    }
+
+    private func groups(_ ids: [String]) -> [Any] {
+        return (TranslationPairGroup.groups(withTranslationPairs: pairs(ids)) as NSArray) as! [Any]
+    }
+
+    func testPairsWithoutModifiersStayBare() {
+        XCTAssertEqual(groups(["a", "b"]).map(describe), ["a", "b"])
+    }
+
+    func testPluralLevelIsRemoved() {
+        let result = groups(["a", "b|==|plural.one", "b|==|plural.other", "c"])
+        XCTAssertEqual(result.map(describe), [
+            "a",
+            "-[-]{b|==|plural.one, b|==|plural.other}",
+            "c",
+        ])
+        let group = result[1] as! TranslationPairGroup
+        XCTAssertEqual(group.transUnitIdWithoutModifiers(), "b")
+        XCTAssertEqual(group.stringForSourceColumn() as? String, "b")
+    }
+
+    func testDeviceVariants() {
+        let result = groups(["d|==|device.iphone", "d|==|device.mac"])
+        XCTAssertEqual(result.map(describe), ["-[-]{d|==|device.iphone, d|==|device.mac}"])
+    }
+
+    func testDeviceVariantWithPlurals() {
+        let result = groups(["e|==|device.iphone.plural.one", "e|==|device.iphone.plural.other", "e|==|device.mac"])
+        XCTAssertEqual(result.map(describe), [
+            "-[-]{iphone[device]{e|==|device.iphone.plural.one, e|==|device.iphone.plural.other}, e|==|device.mac}",
+        ])
+        let root = result[0] as! TranslationPairGroup
+        XCTAssertEqual(root.transUnitIdWithoutModifiers(), "e")
+        XCTAssertEqual(root.stringForSourceColumn() as? String, "e")
+
+        let iphone = root.children[0] as! TranslationPairGroup
+        XCTAssertEqual(iphone.stringForSourceColumn() as? String, Utilities.string(forDevice: "iphone"))
+    }
+
+    func testSubstitutions() {
+        let result = groups(["f", "f|==|substitutions.arg1.plural.one", "f|==|substitutions.arg1.plural.other"])
+        XCTAssertEqual(result.map(describe), [
+            "-[-]=f{arg1[substitutions]{f|==|substitutions.arg1.plural.one, f|==|substitutions.arg1.plural.other}}",
+        ])
+        let root = result[0] as! TranslationPairGroup
+        XCTAssertEqual((root.stringForSourceColumn() as? NSAttributedString)?.string, "f")
+
+        let arg = root.children[0] as! TranslationPairGroup
+        let column = arg.stringForSourceColumn() as? NSAttributedString
+        XCTAssertEqual(column?.string, "\u{FFFC}")
+        let attachment = column?.attribute(.attachment, at: 0, effectiveRange: nil) as? NSTextAttachment
+        let cell = attachment?.attachmentCell as? BRTextAttachmentCell
+        XCTAssertEqual(cell?.text, "arg1")
+        XCTAssertEqual(cell?.backgroundColor, .systemPurple)
+    }
+
+    func testTransUnitIdComesFromMainPair() {
+        let group = TranslationPairGroup()
+        group.mainPair = pairs(["x|==|plural.one"])[0]
+        XCTAssertEqual(group.transUnitIdWithoutModifiers(), "x")
+    }
+}

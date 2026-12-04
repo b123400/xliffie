@@ -6,3 +6,4 @@
 #import "File.h"
 #import "TranslationPair.h"
 #import "TranslationPairGroup.h"
+#import "BRTextAttachmentCell.h"
