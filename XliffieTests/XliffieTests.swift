@@ -71,3 +71,148 @@ class LanguageSetTests: XCTestCase {
         XCTAssertEqual(b.subLanguages.count, 0)
     }
 }
+
+class UtilitiesTests: XCTestCase {
+
+    func testBatchWithEmptyInputNeverCallsBack() {
+        var calls = 0
+        let result = Utilities.batch([], limit: 3) { _ in
+            calls += 1
+            return "x"
+        }
+        XCTAssertEqual(calls, 0)
+        XCTAssertEqual(result.count, 0)
+    }
+
+    func testBatchWithLimitLargerThanInput() {
+        let result = Utilities.batch([1, 2, 3], limit: 999) { items in items.count }
+        XCTAssertEqual(result as NSArray, [3] as NSArray)
+    }
+
+    func testBatchWithExactMultipleOfLimit() {
+        let result = Utilities.batch([1, 2, 3, 4], limit: 2) { items in items as NSArray }
+        XCTAssertEqual(result as NSArray, [[1, 2], [3, 4]] as NSArray)
+    }
+
+    func testDetectFormat() {
+        XCTAssertEqual(Utilities.detectFormat(of: ""), .unknown)
+        XCTAssertEqual(Utilities.detectFormat(of: "A"), .unknown)
+        XCTAssertEqual(Utilities.detectFormat(of: "Hi"), .unknown, "two characters or fewer is unknown")
+        XCTAssertEqual(Utilities.detectFormat(of: "Abc"), .initialUpper)
+        XCTAssertEqual(Utilities.detectFormat(of: "Hello World"), .initialUpper)
+        XCTAssertEqual(Utilities.detectFormat(of: "Hello\nWorld"), .initialUpper)
+        XCTAssertEqual(Utilities.detectFormat(of: "   "), .initialUpper, "whitespace only")
+        XCTAssertEqual(Utilities.detectFormat(of: "ABC"), .allUpper)
+        XCTAssertEqual(Utilities.detectFormat(of: "HELLO WORLD"), .allUpper)
+        XCTAssertEqual(Utilities.detectFormat(of: "ÉCOLE"), .allUpper)
+        XCTAssertEqual(Utilities.detectFormat(of: "hello world"), .allLower)
+        XCTAssertEqual(Utilities.detectFormat(of: "hello World"), .unknown)
+        XCTAssertEqual(Utilities.detectFormat(of: "A b"), .unknown)
+        XCTAssertEqual(Utilities.detectFormat(of: "HI!"), .unknown)
+        XCTAssertEqual(Utilities.detectFormat(of: "abc 123"), .unknown)
+        XCTAssertEqual(Utilities.detectFormat(of: "日本語"), .unknown)
+    }
+
+    func testApplyFormat() {
+        XCTAssertEqual(Utilities.applyFormat(.initialUpper, to: "hello wORLD"), "Hello World")
+        XCTAssertEqual(Utilities.applyFormat(.unknown, to: "heLLo"), "heLLo")
+        XCTAssertEqual(Utilities.applyFormat(.allUpper, to: "straße"), "STRASSE")
+    }
+
+    func testApplyFormatOfString() {
+        XCTAssertEqual(Utilities.applyFormat(ofString: "Hello", to: "world"), "World")
+        XCTAssertEqual(Utilities.applyFormat(ofString: "HELLO", to: "world"), "WORLD")
+        XCTAssertEqual(Utilities.applyFormat(ofString: "hello", to: "WORLD"), "world")
+        XCTAssertEqual(Utilities.applyFormat(ofString: "ab", to: "wORld"), "wORld")
+    }
+
+    func testStringForDevice() {
+        XCTAssertEqual(Utilities.string(forDevice: "iphone"), "􀟜 iPhone")
+        XCTAssertEqual(Utilities.string(forDevice: "mac"), "􀙗 Mac")
+        XCTAssertEqual(Utilities.string(forDevice: "appletv"), "􀡴 Apple TV")
+        XCTAssertEqual(Utilities.string(forDevice: "applevision"), "Apple Vision")
+        XCTAssertEqual(Utilities.string(forDevice: "applewatch"), "􀟤 Apple Watch")
+        XCTAssertEqual(Utilities.string(forDevice: "ipad"), "􀟠 iPad")
+        XCTAssertEqual(Utilities.string(forDevice: "ipod"), "􀢺 iPod")
+        XCTAssertNil(Utilities.string(forDevice: "watch"))
+        XCTAssertNil(Utilities.string(forDevice: "iPhone"), "case sensitive")
+    }
+
+    func testDisplayNameForLocaleIdentifier() {
+        XCTAssertNil(Utilities.displayName(forLocaleIdentifier: nil))
+        XCTAssertEqual(Utilities.displayName(forLocaleIdentifier: "en"),
+                       (Locale.current as NSLocale).displayName(forKey: .identifier, value: "en"))
+        XCTAssertEqual(Utilities.displayName(forLocaleIdentifier: "zh_Hant_HK"),
+                       (Locale.current as NSLocale).displayName(forKey: .identifier, value: "zh_Hant_HK"))
+    }
+
+    func testFallbacksWithLocale() {
+        XCTAssertEqual(Utilities.fallbacks(withLocale: nil), [])
+        XCTAssertEqual(Utilities.fallbacks(withLocale: ""), [""])
+        XCTAssertEqual(Utilities.fallbacks(withLocale: "en"), ["en"])
+        XCTAssertEqual(Utilities.fallbacks(withLocale: "en-US"), ["en-US", "en"])
+        XCTAssertEqual(Utilities.fallbacks(withLocale: "zh_Hant_HK"), ["zh_Hant_HK", "zh_Hant", "zh"])
+        XCTAssertEqual(Utilities.fallbacks(withLocale: "a-b_c"), ["a-b_c", "a-b", "a"])
+        XCTAssertEqual(Utilities.fallbacks(withLocale: "_x"), ["_x", ""])
+    }
+
+    private class MenuTarget: NSObject {
+        @objc func pick(_ sender: Any?) {}
+    }
+
+    func testRefillMenu() {
+        let target = MenuTarget()
+        let action = #selector(MenuTarget.pick(_:))
+        let menu = NSMenu()
+        menu.addItem(withTitle: "old item", action: nil, keyEquivalent: "")
+
+        Utilities.refillMenu(menu, withAllAvailableLocalesWithTarget: target, action: action)
+
+        XCTAssertFalse(menu.items.contains { $0.title == "old item" }, "existing items are removed")
+
+        var items = menu.items
+        let preferred = NSLocale.preferredLanguages
+        if !preferred.isEmpty {
+            // preferred languages first, in order, then a separator
+            for (i, identifier) in preferred.enumerated() {
+                XCTAssertEqual(items[i].representedObject as? String, identifier)
+                XCTAssertEqual(items[i].title, Utilities.displayName(forLocaleIdentifier: identifier))
+                XCTAssertEqual(items[i].action, action)
+                XCTAssertTrue(items[i].target === target)
+            }
+            XCTAssertTrue(items[preferred.count].isSeparatorItem)
+            items.removeFirst(preferred.count + 1)
+        }
+
+        var seen: [String] = []
+        var previousTitle: String?
+        for item in items {
+            XCTAssertEqual(item.action, action)
+            XCTAssertTrue(item.target === target)
+            let main = item.representedObject as! String
+            XCTAssertEqual(item.title, Utilities.displayName(forLocaleIdentifier: main))
+            if let previousTitle = previousTitle {
+                XCTAssertNotEqual((previousTitle as NSString).compare(item.title), .orderedDescending, "sorted by name")
+            }
+            previousTitle = item.title
+            seen.append(main)
+
+            guard let submenu = item.submenu else { continue }
+            // the main language is repeated as the first entry of its sub menu
+            XCTAssertEqual(submenu.items.first?.representedObject as? String, main)
+            XCTAssertEqual(submenu.items.first?.title, item.title)
+            let mainCode = (NSLocale(localeIdentifier: main)).object(forKey: .languageCode) as? String
+            for subItem in submenu.items.dropFirst() {
+                let sub = subItem.representedObject as! String
+                XCTAssertEqual(subItem.title, Utilities.displayName(forLocaleIdentifier: sub))
+                XCTAssertEqual(subItem.action, action)
+                XCTAssertTrue(subItem.target === target)
+                XCTAssertEqual((NSLocale(localeIdentifier: sub)).object(forKey: .languageCode) as? String, mainCode)
+                seen.append(sub)
+            }
+        }
+        // every available locale shows up exactly once
+        XCTAssertEqual(seen.count, NSLocale.availableLocaleIdentifiers.count)
+        XCTAssertEqual(Set(seen), Set(NSLocale.availableLocaleIdentifiers))
+    }
+}
