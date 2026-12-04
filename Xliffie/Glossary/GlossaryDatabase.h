@@ -8,7 +8,8 @@
 
 #import <Foundation/Foundation.h>
 #import "GlossarySearchRow.h"
-#import "GlossarySearchResults.h"
+
+@class GlossarySearchResults;
 
 #define GLOSSARY_DATABASE_DOWNLOADED_NOTIFICATION @"GLOSSARY_DATABASE_DOWNLOADED_NOTIFICATION"
 #define GLOSSARY_DATABASE_DELETED_NOTIFICATION @"GLOSSARY_DATABASE_DELETED_NOTIFICATION"

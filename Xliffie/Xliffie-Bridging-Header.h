@@ -6,4 +6,3 @@
 #import "GlossarySearchRow.h"
 #import "GlossaryReverseSearchResult.h"
 #import "GlossarySearchResult.h"
-#import "GlossarySearchResults.h"
