@@ -12,10 +12,10 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-typedef enum : NSUInteger {
+typedef NS_ENUM(NSUInteger, DocumentTextFinderClientEntryType) {
     DocumentTextFinderClientEntryTypeSource,
     DocumentTextFinderClientEntryTypeTarget,
-} DocumentTextFinderClientEntryType;
+};
 
 @interface DocumentTextFinderClientEntry : NSObject
 

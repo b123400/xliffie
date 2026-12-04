@@ -621,3 +621,64 @@ class GlossaryRowTests: XCTestCase {
         XCTAssertTrue(row.shouldApply)
     }
 }
+
+class DocumentTextFinderClientEntryTests: XCTestCase {
+
+    private func pair(id: String, source: String, target: String) -> TranslationPair {
+        let xml = "<trans-unit id=\"\(id)\"><source>\(source)</source><target>\(target)</target></trans-unit>"
+        return TranslationPair(xmlElement: try! XMLElement(xmlString: xml))
+    }
+
+    func testDefaults() {
+        let entry = DocumentTextFinderClientEntry()
+        XCTAssertEqual(entry.type, .source)
+        XCTAssertEqual(entry.range.location, 0)
+        XCTAssertEqual(entry.range.length, 0)
+    }
+
+    func testRange() {
+        let entry = DocumentTextFinderClientEntry()
+        entry.range = NSRange(location: 3, length: 4)
+        XCTAssertEqual(entry.range.location, 3)
+        XCTAssertEqual(entry.range.length, 4)
+    }
+
+    func testSource() {
+        let entry = DocumentTextFinderClientEntry()
+        entry.type = .source
+        entry.pair = pair(id: "greeting", source: "Hello %@", target: "Bonjour %@")
+        XCTAssertEqual(entry.string(), "Hello %@")
+        // format specifiers become attachments
+        XCTAssertEqual(entry.attributedString().string, "Hello \u{FFFC}")
+    }
+
+    func testSourceWithModifier() {
+        let entry = DocumentTextFinderClientEntry()
+        entry.type = .source
+        entry.pair = pair(id: "items|==|plural.one", source: "%d item", target: "%d élément")
+        XCTAssertEqual(entry.string(), "One %d item")
+        XCTAssertEqual(entry.attributedString().string, "\u{FFFC} \u{FFFC} item")
+    }
+
+    func testTarget() {
+        let entry = DocumentTextFinderClientEntry()
+        entry.type = .target
+        entry.pair = pair(id: "greeting", source: "Hello %@", target: "Bonjour %@")
+        XCTAssertEqual(entry.string(), "Bonjour %@")
+        XCTAssertEqual(entry.attributedString().string, "Bonjour \u{FFFC}")
+    }
+
+    func testPairFallsBackToGroupMainPair() {
+        let main = pair(id: "a", source: "A", target: "B")
+        let group = TranslationPairGroup()
+        group.mainPair = main
+        let entry = DocumentTextFinderClientEntry()
+        entry.pairGroup = group
+        XCTAssertTrue(entry.pair === main)
+        XCTAssertEqual(entry.string(), "A")
+
+        let other = pair(id: "b", source: "C", target: "D")
+        entry.pair = other
+        XCTAssertTrue(entry.pair === other, "an explicit pair wins over the group's")
+    }
+}

@@ -5,3 +5,4 @@
 #import "TranslationUtility.h"
 #import "File.h"
 #import "TranslationPair.h"
+#import "DocumentTextFinderClientEntry.h"
