@@ -33,7 +33,7 @@
 		CF34B75A1AADE00A00C6A58E /* TranslationTargetCell.m in Sources */ = {isa = PBXBuildFile; fileRef = CF34B7591AADE00A00C6A58E /* TranslationTargetCell.m */; };
 		CF46776C2AF12A5E00DA47F2 /* BRTextAttachmentFindResult.m in Sources */ = {isa = PBXBuildFile; fileRef = CF46776B2AF12A5E00DA47F2 /* BRTextAttachmentFindResult.m */; };
 		CF50085429DBADBA007EF23A /* BRCategorySearchFieldCell.m in Sources */ = {isa = PBXBuildFile; fileRef = CF50085329DBADBA007EF23A /* BRCategorySearchFieldCell.m */; };
-		CF50085729DBB20F007EF23A /* BRCategorySearchField.m in Sources */ = {isa = PBXBuildFile; fileRef = CF50085629DBB20F007EF23A /* BRCategorySearchField.m */; };
+		CF50085729DBB20F007EF23A /* BRCategorySearchField.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF50085629DBB20F007EF23A /* BRCategorySearchField.swift */; };
 		CF51E30E2F50438B0081ABF4 /* CSV in Frameworks */ = {isa = PBXBuildFile; productRef = CF51E30D2F50438B0081ABF4 /* CSV */; };
 		CF5682EB1A6AFB9800E0DEDD /* DocumentWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = CF5682E91A6AFB9800E0DEDD /* DocumentWindowController.m */; };
 		CF5682EF1A6B11C700E0DEDD /* DetailViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = CF5682EE1A6B11C700E0DEDD /* DetailViewController.m */; };
@@ -185,8 +185,7 @@
 		CF4B0C301BF9123A007AF981 /* zh-TW */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-TW"; path = "zh-TW.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		CF50085229DBADBA007EF23A /* BRCategorySearchFieldCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BRCategorySearchFieldCell.h; sourceTree = "<group>"; };
 		CF50085329DBADBA007EF23A /* BRCategorySearchFieldCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BRCategorySearchFieldCell.m; sourceTree = "<group>"; };
-		CF50085529DBB20F007EF23A /* BRCategorySearchField.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BRCategorySearchField.h; sourceTree = "<group>"; };
-		CF50085629DBB20F007EF23A /* BRCategorySearchField.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BRCategorySearchField.m; sourceTree = "<group>"; };
+		CF50085629DBB20F007EF23A /* BRCategorySearchField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BRCategorySearchField.swift; sourceTree = "<group>"; };
 		CF5682E81A6AFB9800E0DEDD /* DocumentWindowController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DocumentWindowController.h; sourceTree = "<group>"; };
 		CF5682E91A6AFB9800E0DEDD /* DocumentWindowController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DocumentWindowController.m; sourceTree = "<group>"; };
 		CF5682ED1A6B11C700E0DEDD /* DetailViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DetailViewController.h; sourceTree = "<group>"; };
@@ -617,8 +616,7 @@
 				CF12DB4B293E5A2D00F9C760 /* RoundedCornersView.swift */,
 				CFA091DE29CB18F800F33979 /* BRProgressButton.h */,
 				CFA091DF29CB18F800F33979 /* BRProgressButton.m */,
-				CF50085529DBB20F007EF23A /* BRCategorySearchField.h */,
-				CF50085629DBB20F007EF23A /* BRCategorySearchField.m */,
+				CF50085629DBB20F007EF23A /* BRCategorySearchField.swift */,
 				CF50085229DBADBA007EF23A /* BRCategorySearchFieldCell.h */,
 				CF50085329DBADBA007EF23A /* BRCategorySearchFieldCell.m */,
 				CF02E0562ADE376D00F06091 /* BRTextAttachmentCell.h */,
@@ -873,7 +871,7 @@
 				CFF70D80221E7BF2004C4C2D /* XclocDocument.m in Sources */,
 				CF846CD4259E21A300CA0713 /* CustomDocumentController.m in Sources */,
 				CF662B391C307C7D00704CEA /* TranslateServiceWindowController.m in Sources */,
-				CF50085729DBB20F007EF23A /* BRCategorySearchField.m in Sources */,
+				CF50085729DBB20F007EF23A /* BRCategorySearchField.swift in Sources */,
 				CFA10000000000000000A005 /* CustomGlossaryDatabase.swift in Sources */,
 				CF5FC8931A5ABFF700538E60 /* AppDelegate.m in Sources */,
 				CF16E0852A7559CB002D5C48 /* GlossaryManagerWindowController.m in Sources */,
