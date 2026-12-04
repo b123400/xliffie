@@ -896,3 +896,18 @@ class SuggestionTableViewTests: XCTestCase {
         XCTAssertTrue(NSClassFromString("SuggestionTableView") == SuggestionTableView.self)
     }
 }
+
+class BRCategorySearchFieldTests: XCTestCase {
+    func testClassNameForInterfaceBuilder() {
+        XCTAssertTrue(NSClassFromString("BRCategorySearchField") == BRCategorySearchField.self)
+        XCTAssertTrue(BRCategorySearchField.self.isSubclass(of: NSSearchField.self))
+    }
+
+    func testCategoryItems() {
+        let field = BRCategorySearchField(frame: .zero)
+        XCTAssertNil(field.value(forKey: "categoryItems"))
+        let item = NSMenuItem(title: "a", action: nil, keyEquivalent: "")
+        field.categoryItems = [item]
+        XCTAssertEqual(field.categoryItems, [item])
+    }
+}
