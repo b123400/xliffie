@@ -818,3 +818,81 @@ class SuggestionsCellViewTests: XCTestCase {
         XCTAssertNil(cell.value(forKey: "secondaryLabel"))
     }
 }
+
+class SuggestionTableViewTests: XCTestCase {
+    class Delegate: NSObject, NSTableViewDataSource, NSTableViewDelegate {
+        var allow = true
+        var askedRows: [Int] = []
+        func numberOfRows(in tableView: NSTableView) -> Int { 3 }
+        func tableView(_ tableView: NSTableView, shouldSelectRow row: Int) -> Bool {
+            askedRows.append(row)
+            return allow
+        }
+    }
+
+    var window: NSWindow!
+    var table: SuggestionTableView!
+    let delegate = Delegate()
+
+    override func setUp() {
+        window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 200, height: 200),
+                          styleMask: .titled, backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        table = SuggestionTableView(frame: NSRect(x: 0, y: 0, width: 200, height: 200))
+        table.addTableColumn(NSTableColumn(identifier: NSUserInterfaceItemIdentifier("c")))
+        table.dataSource = delegate
+        table.delegate = delegate
+        window.contentView!.addSubview(table)
+        table.reloadData()
+    }
+
+    func move(to point: NSPoint) {
+        let event = NSEvent.mouseEvent(with: .mouseMoved, location: table.convert(point, to: nil),
+                                       modifierFlags: [], timestamp: 0, windowNumber: window.windowNumber,
+                                       context: nil, eventNumber: 0, clickCount: 0, pressure: 0)!
+        table.mouseMoved(with: event)
+    }
+
+    func middle(ofRow row: Int) -> NSPoint {
+        let r = table.rect(ofRow: row)
+        return NSPoint(x: r.midX, y: r.midY)
+    }
+
+    func testMouseMovedSelectsHoveredRow() {
+        move(to: middle(ofRow: 1))
+        XCTAssertEqual(delegate.askedRows, [1])
+        XCTAssertEqual(table.selectedRowIndexes, IndexSet(integer: 1))
+        move(to: middle(ofRow: 2))
+        XCTAssertEqual(table.selectedRowIndexes, IndexSet(integer: 2))
+    }
+
+    func testMouseMovedOutsideRowsClearsSelection() {
+        table.selectRowIndexes(IndexSet(integer: 0), byExtendingSelection: false)
+        let below = NSPoint(x: 10, y: table.rect(ofRow: 2).maxY + 20)
+        move(to: below)
+        XCTAssertEqual(delegate.askedRows, [-1])
+        XCTAssertEqual(table.selectedRowIndexes, IndexSet())
+    }
+
+    func testDelegateCanRefuse() {
+        table.selectRowIndexes(IndexSet(integer: 0), byExtendingSelection: false)
+        delegate.allow = false
+        move(to: middle(ofRow: 1))
+        move(to: NSPoint(x: 10, y: table.rect(ofRow: 2).maxY + 20))
+        XCTAssertEqual(delegate.askedRows, [1, -1])
+        XCTAssertEqual(table.selectedRowIndexes, IndexSet(integer: 0))
+    }
+
+    func testMouseExitedClearsSelection() {
+        table.selectRowIndexes(IndexSet(integer: 1), byExtendingSelection: false)
+        let event = NSEvent.enterExitEvent(with: .mouseExited, location: .zero, modifierFlags: [], timestamp: 0,
+                                           windowNumber: window.windowNumber, context: nil, eventNumber: 0,
+                                           trackingNumber: 0, userData: nil)!
+        table.mouseExited(with: event)
+        XCTAssertEqual(table.selectedRowIndexes, IndexSet())
+    }
+
+    func testClassNameForInterfaceBuilder() {
+        XCTAssertTrue(NSClassFromString("SuggestionTableView") == SuggestionTableView.self)
+    }
+}
