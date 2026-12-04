@@ -591,3 +591,17 @@ class SuggestionTests: XCTestCase {
         XCTAssertNil(s.stringForDisplay())
     }
 }
+
+class GlossaryFileRowTests: XCTestCase {
+
+    func testHoldsFileAndRows() {
+        let file = File()
+        let row = GlossaryRow()
+        let fileRow = GlossaryFileRow()
+        fileRow.file = file
+        fileRow.rows = [row]
+        XCTAssertTrue(fileRow.file === file)
+        XCTAssertEqual(fileRow.rows.count, 1)
+        XCTAssertTrue(fileRow.rows[0] === row)
+    }
+}
