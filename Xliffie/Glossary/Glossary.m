@@ -7,7 +7,7 @@
 //
 
 #import "Glossary.h"
-#import "Utilities.h"
+#import "Xliffie-Swift.h"
 #import "TranslationPair.h"
 
 @interface Glossary ()

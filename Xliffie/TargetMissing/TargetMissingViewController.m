@@ -9,7 +9,7 @@
 #import "TargetMissingViewController.h"
 #import "File.h"
 #import "TranslationUtility.h"
-#import "Utilities.h"
+#import "Xliffie-Swift.h"
 
 @interface TargetMissingViewController ()
 

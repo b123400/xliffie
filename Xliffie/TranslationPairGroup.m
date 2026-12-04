@@ -8,7 +8,7 @@
 
 #import "TranslationPairGroup.h"
 #import "BRTextAttachmentCell.h"
-#import "Utilities/Utilities.h"
+#import "Xliffie-Swift.h"
 
 @implementation TranslationPairGroup
 

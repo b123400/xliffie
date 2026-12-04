@@ -7,7 +7,7 @@
 //
 
 #import "GlossarySearchResults.h"
-#import "Utilities.h"
+#import "Xliffie-Swift.h"
 
 @interface GlossarySearchResults ()
 

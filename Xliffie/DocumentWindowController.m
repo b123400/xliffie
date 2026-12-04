@@ -18,7 +18,7 @@
 #import "NSImage+SystemImage.h"
 #import "GlossaryManagerWindowController.h"
 #import "RoundedCornersView.h"
-#import "Utilities/Utilities.h"
+#import "Xliffie-Swift.h"
 
 #define DOCUMENT_WINDOW_MIN_SIZE NSMakeSize(600, 600)
 #define DOCUMENT_WINDOW_LAST_FRAME_KEY @"DOCUMENT_WINDOW_LAST_FRAME_KEY"
