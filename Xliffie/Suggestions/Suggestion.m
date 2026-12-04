@@ -8,7 +8,7 @@
 
 #import <AppKit/AppKit.h>
 #import "Suggestion.h"
-#import "NSAttributedString+FileIcon.h"
+#import "Xliffie-Swift.h"
 
 @implementation Suggestion
 

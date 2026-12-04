@@ -19,7 +19,7 @@
 		CF12DB49293E4C5F00F9C760 /* Suggestion.m in Sources */ = {isa = PBXBuildFile; fileRef = CF12DB48293E4C5F00F9C760 /* Suggestion.m */; };
 		CF12DB4C293E5A2D00F9C760 /* RoundedCornersView.m in Sources */ = {isa = PBXBuildFile; fileRef = CF12DB4B293E5A2D00F9C760 /* RoundedCornersView.m */; };
 		CF12DB4F293EF89C00F9C760 /* SuggestionsCellView.m in Sources */ = {isa = PBXBuildFile; fileRef = CF12DB4E293EF89C00F9C760 /* SuggestionsCellView.m */; };
-		CF12DB53293F1B8200F9C760 /* NSAttributedString+FileIcon.m in Sources */ = {isa = PBXBuildFile; fileRef = CF12DB52293F1B8200F9C760 /* NSAttributedString+FileIcon.m */; };
+		CF12DB53293F1B8200F9C760 /* NSAttributedString+FileIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF12DB52293F1B8200F9C760 /* NSAttributedString+FileIcon.swift */; };
 		CF16E0852A7559CB002D5C48 /* GlossaryManagerWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = CF16E0832A7559CB002D5C48 /* GlossaryManagerWindowController.m */; };
 		CF1BEBE229D565740000BD59 /* DocumentTextFinderClientEntry.m in Sources */ = {isa = PBXBuildFile; fileRef = CF1BEBE129D565740000BD59 /* DocumentTextFinderClientEntry.m */; };
 		CF1BEBE529D5838F0000BD59 /* BaseCustomCell.m in Sources */ = {isa = PBXBuildFile; fileRef = CF1BEBE429D5838F0000BD59 /* BaseCustomCell.m */; };
@@ -164,8 +164,7 @@
 		CF12DB4B293E5A2D00F9C760 /* RoundedCornersView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = RoundedCornersView.m; sourceTree = "<group>"; };
 		CF12DB4D293EF89C00F9C760 /* SuggestionsCellView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = SuggestionsCellView.h; path = Suggestions/SuggestionsCellView.h; sourceTree = "<group>"; };
 		CF12DB4E293EF89C00F9C760 /* SuggestionsCellView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = SuggestionsCellView.m; path = Suggestions/SuggestionsCellView.m; sourceTree = "<group>"; };
-		CF12DB51293F1B8200F9C760 /* NSAttributedString+FileIcon.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NSAttributedString+FileIcon.h"; sourceTree = "<group>"; };
-		CF12DB52293F1B8200F9C760 /* NSAttributedString+FileIcon.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "NSAttributedString+FileIcon.m"; sourceTree = "<group>"; };
+		CF12DB52293F1B8200F9C760 /* NSAttributedString+FileIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSAttributedString+FileIcon.swift"; sourceTree = "<group>"; };
 		CF16E0822A7559CB002D5C48 /* GlossaryManagerWindowController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GlossaryManagerWindowController.h; sourceTree = "<group>"; };
 		CF16E0832A7559CB002D5C48 /* GlossaryManagerWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GlossaryManagerWindowController.m; sourceTree = "<group>"; };
 		CF1BEBE029D565740000BD59 /* DocumentTextFinderClientEntry.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DocumentTextFinderClientEntry.h; sourceTree = "<group>"; };
@@ -377,8 +376,7 @@
 		CF12DB54293F1B9300F9C760 /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
-				CF12DB51293F1B8200F9C760 /* NSAttributedString+FileIcon.h */,
-				CF12DB52293F1B8200F9C760 /* NSAttributedString+FileIcon.m */,
+				CF12DB52293F1B8200F9C760 /* NSAttributedString+FileIcon.swift */,
 				CF9A3D5329DEB61D00807F3D /* NSImage+SystemImage.h */,
 				CF9A3D5429DEB61D00807F3D /* NSImage+SystemImage.m */,
 				CF2DF1562A83DAAA00346BE9 /* Utilities.swift */,
@@ -889,7 +887,7 @@
 				CFB49FCC2F4DE83300907A1B /* NativeTranslator.swift in Sources */,
 				CFA10000000000000000A002 /* LocaleMap.swift in Sources */,
 				CF9A370029CDE6BE00FB8763 /* DocumentTextFinderClient.m in Sources */,
-				CF12DB53293F1B8200F9C760 /* NSAttributedString+FileIcon.m in Sources */,
+				CF12DB53293F1B8200F9C760 /* NSAttributedString+FileIcon.swift in Sources */,
 				CFF70D80221E7BF2004C4C2D /* XclocDocument.m in Sources */,
 				CF846CD4259E21A300CA0713 /* CustomDocumentController.m in Sources */,
 				CF662B391C307C7D00704CEA /* TranslateServiceWindowController.m in Sources */,

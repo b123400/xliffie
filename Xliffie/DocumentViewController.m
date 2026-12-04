@@ -11,7 +11,6 @@
 #import "TranslationTargetCell.h"
 #import "SuggestionsWindowController.h"
 #import "Glossary.h"
-#import "NSAttributedString+FileIcon.h"
 #import "DocumentTextFinderClient.h"
 #import "GlossaryDatabase.h"
 #import "XclocDocument.h"
